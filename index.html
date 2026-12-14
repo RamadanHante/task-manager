@@ -55,140 +55,175 @@
                 <form action="#" method="post">
                     <fieldset>
                         <legend>Task Information</legend>
-                        <div class="form-group">
-                            <label for="title">Task Title:</label>
-                            <input type="text" id="title" name="title" required>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="title">Task Title:</label>
+                                <input type="text" id="title" name="title" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="description">Description:</label>
+                                <textarea id="description" name="description" rows="4" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="due-date">Due Date:</label>
+                                <input type="date" id="due-date" name="due-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="priority">Priority:</label>
+                                <select id="priority" name="priority">
+                                    <option value="low">Low</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="category">Category:</label>
+                                <select id="category" name="category">
+                                    <option value="personal">Personal</option>
+                                    <option value="education">Education</option>
+                                    <option value="work">Work</option>
+                                    <option value="health">Health</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="status">Status:</label>
+                                <select id="status" name="status">
+                                    <option value="pending">Pending</option>
+                                    <option value="in-progress">In Progress</option>
+                                    <option value="completed">Completed</option>
+                                </select>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="description">Description:</label>
-                            <textarea id="description" name="description" rows="4" required></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label for="due-date">Due Date:</label>
-                            <input type="date" id="due-date" name="due-date" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="priority">Priority:</label>
-                            <select id="priority" name="priority">
-                                <option value="low">Low</option>
-                                <option value="medium">Medium</option>
-                                <option value="high">High</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="category">Category:</label>
-                            <select id="category" name="category">
-                                <option value="personal">Personal</option>
-                                <option value="education">Education</option>
-                                <option value="work">Work</option>
-                                <option value="health">Health</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="status">Status:</label>
-                            <select id="status" name="status">
-                                <option value="pending">Pending</option>
-                                <option value="in-progress">In Progress</option>
-                                <option value="completed">Completed</option>
-                            </select>
-                        </div>
+
                         <div class="checkbox-group">
                             <input type="checkbox" id="reminder" name="reminder">
                             <label for="reminder">Set Task Reminder</label>
                         </div>
+
                         <button type="submit" class="btn btn-primary">Add Task</button>
                     </fieldset>
                 </form>
             </section>
+
             <section id="tasks" class="section tasks-section">
                 <h2>My Tasks</h2>
-                <div class="table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Task</th>
-                                <th>Description</th>
-                                <th>Due Date</th>
-                                <th>Priority</th>
-                                <th>Category</th>
-                                <th>Status</th>
-                                <th>Completed</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Complete HTML Assignment</td>
-                                <td>Finish HTML practical project.</td>
-                                <td>2026-12-11</td>
-                                <td><span class="badge priority-high">High</span></td>
-                                <td>Education</td>
-                                <td><span class="badge status-pending">Pending</span></td>
-                                <td><input type="checkbox" aria-label="Mark HTML assignment completed"></td>
-                                <td class="actions">
-                                    <button type="button" class="btn btn-edit">Edit</button>
-                                    <button type="button" class="btn btn-delete">Delete</button>
-                                </td>
-                            </tr>
 
-                            <tr>
-                                <td>Study JavaScript</td>
-                                <td>Practice JavaScript basics.</td>
-                                <td>2026-12-13</td>
-                                <td><span class="badge priority-medium">Medium</span></td>
-                                <td>Education</td>
-                                <td><span class="badge status-progress">In Progress</span></td>
-                                <td><input type="checkbox" aria-label="Mark JavaScript study completed"></td>
-                                <td class="actions">
-                                    <button type="button" class="btn btn-edit">Edit</button>
-                                    <button type="button" class="btn btn-delete">Delete</button>
-                                </td>
-                            </tr>
+                <div class="task-grid">
+                    <article class="task-card">
+                        <div class="task-heading">
+                            <h3>Complete HTML Assignment</h3>
+                            <span class="badge priority-high">High</span>
+                        </div>
+                        <p>Finish HTML practical project.</p>
+                        <div class="task-details">
+                            <span>Due: 2026-12-11</span>
+                            <span>Education</span>
+                        </div>
+                        <div class="task-bottom">
+                            <span class="badge status-pending">Pending</span>
+                            <label class="task-check">
+                                <input type="checkbox" aria-label="Mark HTML assignment completed">
+                                Completed
+                            </label>
+                        </div>
+                        <div class="task-actions">
+                            <button type="button" class="btn btn-edit">Edit</button>
+                            <button type="button" class="btn btn-delete">Delete</button>
+                        </div>
+                    </article>
 
-                            <tr>
-                                <td>Exercise</td>
-                                <td>Do daily physical exercise.</td>
-                                <td>2026-12-12</td>
-                                <td><span class="badge priority-low">Low</span></td>
-                                <td>Health</td>
-                                <td><span class="badge status-pending">Pending</span></td>
-                                <td><input type="checkbox" aria-label="Mark exercise completed"></td>
-                                <td class="actions">
-                                    <button type="button" class="btn btn-edit">Edit</button>
-                                    <button type="button" class="btn btn-delete">Delete</button>
-                                </td>
-                            </tr>
+                    <article class="task-card">
+                        <div class="task-heading">
+                            <h3>Study JavaScript</h3>
+                            <span class="badge priority-medium">Medium</span>
+                        </div>
+                        <p>Practice JavaScript basics.</p>
+                        <div class="task-details">
+                            <span>Due: 2026-12-13</span>
+                            <span>Education</span>
+                        </div>
+                        <div class="task-bottom">
+                            <span class="badge status-progress">In Progress</span>
+                            <label class="task-check">
+                                <input type="checkbox" aria-label="Mark JavaScript study completed">
+                                Completed
+                            </label>
+                        </div>
+                        <div class="task-actions">
+                            <button type="button" class="btn btn-edit">Edit</button>
+                            <button type="button" class="btn btn-delete">Delete</button>
+                        </div>
+                    </article>
 
-                            <tr>
-                                <td>Finish Project</td>
-                                <td>Complete personal website project.</td>
-                                <td>2026-12-15</td>
-                                <td><span class="badge priority-high">High</span></td>
-                                <td>Work</td>
-                                <td><span class="badge status-progress">In Progress</span></td>
-                                <td><input type="checkbox" aria-label="Mark project completed"></td>
-                                <td class="actions">
-                                    <button type="button" class="btn btn-edit">Edit</button>
-                                    <button type="button" class="btn btn-delete">Delete</button>
-                                </td>
-                            </tr>
+                    <article class="task-card">
+                        <div class="task-heading">
+                            <h3>Exercise</h3>
+                            <span class="badge priority-low">Low</span>
+                        </div>
+                        <p>Do daily physical exercise.</p>
+                        <div class="task-details">
+                            <span>Due: 2026-12-12</span>
+                            <span>Health</span>
+                        </div>
+                        <div class="task-bottom">
+                            <span class="badge status-pending">Pending</span>
+                            <label class="task-check">
+                                <input type="checkbox" aria-label="Mark exercise completed">
+                                Completed
+                            </label>
+                        </div>
+                        <div class="task-actions">
+                            <button type="button" class="btn btn-edit">Edit</button>
+                            <button type="button" class="btn btn-delete">Delete</button>
+                        </div>
+                    </article>
 
-                            <tr class="completed-row">
-                                <td>Clean My Room</td>
-                                <td>Organize and clean my room.</td>
-                                <td>2026-12-14</td>
-                                <td><span class="badge priority-low">Low</span></td>
-                                <td>Personal</td>
-                                <td><span class="badge status-completed">Completed</span></td>
-                                <td><input type="checkbox" checked aria-label="Mark room cleaning completed"></td>
-                                <td class="actions">
-                                    <button type="button" class="btn btn-edit">Edit</button>
-                                    <button type="button" class="btn btn-delete">Delete</button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <article class="task-card">
+                        <div class="task-heading">
+                            <h3>Finish Project</h3>
+                            <span class="badge priority-high">High</span>
+                        </div>
+                        <p>Complete personal website project.</p>
+                        <div class="task-details">
+                            <span>Due: 2026-12-15</span>
+                            <span>Work</span>
+                        </div>
+                        <div class="task-bottom">
+                            <span class="badge status-progress">In Progress</span>
+                            <label class="task-check">
+                                <input type="checkbox" aria-label="Mark project completed">
+                                Completed
+                            </label>
+                        </div>
+                        <div class="task-actions">
+                            <button type="button" class="btn btn-edit">Edit</button>
+                            <button type="button" class="btn btn-delete">Delete</button>
+                        </div>
+                    </article>
+
+                    <article class="task-card task-completed">
+                        <div class="task-heading">
+                            <h3>Clean My Room</h3>
+                            <span class="badge priority-low">Low</span>
+                        </div>
+                        <p>Organize and clean my room.</p>
+                        <div class="task-details">
+                            <span>Due: 2026-12-14</span>
+                            <span>Personal</span>
+                        </div>
+                        <div class="task-bottom">
+                            <span class="badge status-completed">Completed</span>
+                            <label class="task-check">
+                                <input type="checkbox" checked aria-label="Mark room cleaning completed">
+                                Completed
+                            </label>
+                        </div>
+                        <div class="task-actions">
+                            <button type="button" class="btn btn-edit">Edit</button>
+                            <button type="button" class="btn btn-delete">Delete</button>
+                        </div>
+                    </article>
                 </div>
             </section>
 
@@ -197,27 +232,27 @@
         <section id="categories" class="section categories-section">
             <h2>Task Categories</h2>
 
-            <article class="category-card">
+            <article class="category-card personal-category">
                 <h3>Personal</h3>
                 <p>Daily activities and personal responsibilities.</p>
             </article>
 
-            <article class="category-card">
+            <article class="category-card education-category">
                 <h3>Education</h3>
                 <p>Assignments, studying, and academic activities.</p>
             </article>
 
-            <article class="category-card">
+            <article class="category-card work-category">
                 <h3>Work</h3>
                 <p>Professional tasks and work-related responsibilities.</p>
             </article>
 
-            <article class="category-card">
+            <article class="category-card health-category">
                 <h3>Health</h3>
                 <p>Exercise, fitness, and health-related activities.</p>
             </article>
 
-            <article class="category-card">
+            <article class="category-card other-category">
                 <h3>Other</h3>
                 <p>Activities that do not belong to other categories.</p>
             </article>
@@ -268,10 +303,16 @@
     </main>
 
     <footer class="site-footer">
-        <h2>TaskFlow</h2>
-        <p>Copyright &copy; 2026 TaskFlow. All rights reserved.</p>
-        <p>Developed by: Your Name</p>
-        <p>Contact: <a href="mailto:your-email@example.com">Send Email</a></p>
+        <div class="footer-content">
+            <div>
+                <h2>TaskFlow</h2>
+                <p>Copyright &copy; 2026 TaskFlow. All rights reserved.</p>
+            </div>
+
+            <p>Developed by: Your Name</p>
+
+            <p>Contact: <a href="mailto:your-email@example.com">Send Email</a></p>
+        </div>
     </footer>
 
 </body>
